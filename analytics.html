@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Analytics | ProgressTrack</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="logo">📚 ProgressTrack</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="add-students.html">Add Student</a> <!-- ✅ Added link -->
+      <a href="students.html">Students</a>
+       <a href="attendance.html">Attendance</a>
+      <a href="add-grades.html">Grades</a>
+     
+      <a href="analytics.html">Analytics</a>
+      
+      <a href="upload_assignment.html">Upload Assignment</a>
+      <a href="evaluate_assignments.html">Evaluate</a>
+
+    </nav>
+  </header>
+
+  <!-- Intro Section -->
+  <section class="intro-section">
+    <h1>📊 Student Analytics Dashboard</h1>
+    <p>Welcome to the analytics center! This dashboard compiles student data — attendance, grades, and assignments — to help teachers easily identify performance trends and improvement areas.</p>
+  </section>
+
+  <!-- Summary Cards -->
+  <section class="summary-section">
+    <div class="summary-card">
+      <i class="fas fa-user-graduate"></i>
+      <h3>Total Students</h3>
+      <p id="totalStudents">0</p>
+    </div>
+    <div class="summary-card">
+      <i class="fas fa-chart-line"></i>
+      <h3>Average Percentage</h3>
+      <p id="avgPercentage">0%</p>
+    </div>
+    <div class="summary-card">
+      <i class="fas fa-award"></i>
+      <h3>Top Performer</h3>
+      <p id="topPerformer">-</p>
+    </div>
+  </section>
+
+  <!-- Analytics Table -->
+  <section class="section centered-table">
+    <h2 class="text-center mb-2">📋 Detailed Student Performance</h2>
+    <table id="analyticsTable">
+      <thead>
+        <tr>
+          <th>Roll No</th>
+          <th>Name</th>
+          <th>Attendance</th>
+          <th>Math</th>
+          <th>Science</th>
+          <th>English</th>
+          <th>History</th>
+          <th>Computer</th>
+          <th>Assignment</th>
+          <th>Total</th>
+          <th>Percentage</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <br>
+    <button id="downloadCSV">📥 Download CSV</button>
+  </section>
+
+  <!-- Motivation Section -->
+  <section class="motivation">
+    <blockquote>
+      “Data is the key to understanding students — analyze, adapt, and help them shine brighter every day.”
+    </blockquote>
+    <p>Empowering educators with insights — <strong>ProgressTrack</strong> 🌟</p>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-section">
+        <h3>📘 Student Progress Tracker</h3>
+        <p>Helping educators manage and monitor student progress efficiently with smart digital tools.</p>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">🏠 Home</a></li>
+          <li><a href="students.html">👥 Students</a></li>
+          <li><a href="add-grades.html">📊 Grades</a></li>
+          <li><a href="attendance.html">🗓 Attendance</a></li>
+          <li><a href="analytics.html">📈 Analytics</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Teacher Tools</h3>
+        <ul>
+          <li><a href="upload_assignment.html">📤 Upload Assignment</a></li>
+          <li><a href="evaluate_assignments.html">📝 Evaluate Assignments</a></li>
+         
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 ProgressTrack | Designed with ❤️ for Teachers</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // Load data from localStorage
+    const students = JSON.parse(localStorage.getItem("students") || "[]");
+    const attendance = JSON.parse(localStorage.getItem("attendance") || "[]");
+    const grades = JSON.parse(localStorage.getItem("grades") || "[]");
+    const assignments = JSON.parse(localStorage.getItem("assignments") || "[]");
+
+    const tableBody = document.querySelector("#analyticsTable tbody");
+    let csvData = [["Roll No", "Name", "Attendance", "Math", "Science", "English", "History", "Computer", "Assignment", "Total", "Percentage"]];
+    let totalPercentages = [];
+    let topStudent = { name: "-", percentage: 0 };
+
+    students.forEach(student => {
+      const roll = student.roll;
+      const name = student.name;
+      const att = attendance.find(a => a.student === roll);
+      const attendanceStatus = att ? att.status : "Not Marked";
+      const g = grades.find(x => x.roll === roll) || {};
+      const assignment = assignments.find(a => a.roll_no === roll && a.marks);
+
+      const math = parseInt(g.math) || 0;
+      const science = parseInt(g.science) || 0;
+      const english = parseInt(g.english) || 0;
+      const history = parseInt(g.history) || 0;
+      const computer = parseInt(g.computer) || 0;
+      const assignmentMarks = assignment ? parseInt(assignment.marks) : 0;
+
+      const total = math + science + english + history + computer + assignmentMarks;
+      const maxTotal = 600;
+      const percentage = ((total / maxTotal) * 100).toFixed(2);
+
+      if (parseFloat(percentage) > topStudent.percentage) {
+        topStudent = { name, percentage };
+      }
+      totalPercentages.push(parseFloat(percentage));
+
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${roll}</td>
+        <td>${name}</td>
+        <td>${attendanceStatus}</td>
+        <td>${math}</td>
+        <td>${science}</td>
+        <td>${english}</td>
+        <td>${history}</td>
+        <td>${computer}</td>
+        <td>${assignmentMarks}</td>
+        <td>${total}</td>
+        <td>${percentage}%</td>
+      `;
+      tableBody.appendChild(row);
+      csvData.push([roll, name, attendanceStatus, math, science, english, history, computer, assignmentMarks, total, percentage + "%"]);
+    });
+
+    // Summary stats
+    document.getElementById("totalStudents").textContent = students.length;
+    const avg = totalPercentages.length ? (totalPercentages.reduce((a, b) => a + b, 0) / totalPercentages.length).toFixed(2) : 0;
+    document.getElementById("avgPercentage").textContent = avg + "%";
+    document.getElementById("topPerformer").textContent = topStudent.name !== "-" ? `${topStudent.name} (${topStudent.percentage}%)` : "-";
+
+    // CSV Download
+    document.getElementById("downloadCSV").addEventListener("click", function() {
+      const csvContent = "data:text/csv;charset=utf-8," + csvData.map(e => e.join(",")).join("\n");
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement("a");
+      link.setAttribute("href", encodedUri);
+      link.setAttribute("download", "student_report.csv");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    });
+  </script>
+</body>
+</html>

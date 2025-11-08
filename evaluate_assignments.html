@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Evaluate Assignments | ProgressTrack</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to bottom right, #eef2f7, #ffffff);
+      margin: 0;
+      color: #333;
+    }
+
+    header {
+      background: #1e2a38;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+    }
+
+    header .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    nav a {
+      color: #fff;
+      margin: 0 10px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #ffcd3c;
+    }
+
+    .table-container {
+      max-width: 1000px;
+      margin: 60px auto;
+      background: #fff;
+      padding: 40px 50px;
+      border-radius: 15px;
+      box-shadow: 0 4px 25px rgba(0, 0, 0, 0.08);
+      animation: fadeIn 0.8s ease;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    h2 {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #555;
+      font-size: 15px;
+      margin-bottom: 30px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 12px 15px;
+      text-align: center;
+    }
+
+    th {
+       background: linear-gradient(to right, #1abc9c, #3498db);
+      color: white;
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) {
+      background: #f7f9fc;
+    }
+
+    tr:hover {
+      background: #eaf2ff;
+    }
+
+    input[type="text"] {
+      width: 80px;
+      padding: 6px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    button {
+      border: none;
+      padding: 7px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    .btn-view {
+      background: #17a2b8;
+      color: white;
+    }
+
+    .btn-eval {
+      background: #28a745;
+      color: white;
+    }
+
+    .btn-disabled {
+      background: #ccc;
+      color: #666;
+      cursor: not-allowed;
+    }
+
+    .preview-container {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 80%;
+      height: 80%;
+      background: white;
+      border: 2px solid #555;
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+      z-index: 9999;
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    .preview-container iframe {
+      width: 100%;
+      height: 90%;
+      border: none;
+      border-radius: 6px;
+    }
+
+    .close-btn {
+      background: crimson;
+      color: white;
+      padding: 6px 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      float: right;
+      margin-bottom: 8px;
+    }
+
+    footer {
+      margin-top: 80px;
+      background: #1e2a38;
+      color: #fff;
+      text-align: center;
+      padding: 30px 10px;
+      font-size: 14px;
+    }
+
+    footer p {
+      margin: 5px;
+      color: #ddd;
+    }
+
+    .info-box {
+      background: #f5f8ff;
+      border-left: 4px solid #007bff;
+      padding: 15px;
+      margin-top: 25px;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #444;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo">📚 ProgressTrack</div>
+     <nav>
+      <a href="index.html">Home</a>
+      <a href="add-students.html">Add Student</a> <!-- ✅ Added link -->
+      <a href="students.html">Students</a>
+       <a href="attendance.html">Attendance</a>
+      <a href="add-grades.html">Grades</a>
+     
+      <a href="analytics.html">Analytics</a>
+      
+      <a href="upload_assignment.html">Upload Assignment</a>
+      <a href="evaluate_assignments.html">Evaluate</a>
+
+    </nav>
+  </header>
+
+  <section class="table-container">
+    <h2>📑 Evaluate Submitted Assignments</h2>
+    <p class="subtitle">Only assignments that have been uploaded will appear below for evaluation.</p>
+
+    <table id="assignmentTable">
+      <thead>
+        <tr>
+          <th>Roll No</th>
+          <th>Subject</th>
+          <th>File</th>
+          <th>Status</th>
+          <th>Marks</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <div class="info-box">
+      💡 <strong>Note:</strong> Files must be uploaded by students before evaluation. You can preview PDFs or images directly.
+    </div>
+  </section>
+
+  <!-- Preview Popup -->
+  <div id="preview" class="preview-container">
+    <button class="close-btn" onclick="closePreview()">Close ✖</button>
+    <iframe id="previewFrame"></iframe>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-section">
+        <h3>📘 Student Progress Tracker</h3>
+        <p>Helping educators manage and monitor student progress efficiently with smart digital tools.</p>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">🏠 Home</a></li>
+          <li><a href="students.html">👥 Students</a></li>
+          <li><a href="add-grades.html">📊 Grades</a></li>
+          <li><a href="attendance.html">🗓 Attendance</a></li>
+          <li><a href="analytics.html">📈 Analytics</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Teacher Tools</h3>
+        <ul>
+          <li><a href="upload_assignment.html">📤 Upload Assignment</a></li>
+          <li><a href="evaluate_assignments.html">📝 Evaluate Assignments</a></li>
+          
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 ProgressTrack | Designed with ❤️ for Teachers</p>
+    </div>
+  </footer>
+
+  <script>
+    function loadAssignments() {
+      const tableBody = document.querySelector("#assignmentTable tbody");
+      tableBody.innerHTML = "";
+      const assignments = JSON.parse(localStorage.getItem("assignments") || "[]");
+
+      if (assignments.length === 0) {
+        tableBody.innerHTML = `<tr><td colspan="6" style="padding:20px;color:#777;">No assignments uploaded yet.</td></tr>`;
+        return;
+      }
+
+      assignments.forEach((assignment, index) => {
+        const hasFile = assignment.file_data && assignment.file_data.trim() !== "";
+
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${assignment.roll_no}</td>
+          <td>${assignment.subject}</td>
+          <td>
+            ${hasFile 
+              ? `<button class="btn-view" onclick="openPreview(${index})">View</button>` 
+              : `<button class="btn-disabled" disabled>No File</button>`}
+          </td>
+          <td>${assignment.status}</td>
+          <td>${assignment.marks}</td>
+          <td>
+            <input type="text" id="marks-${index}" placeholder="Marks" value="${assignment.marks !== '-' ? assignment.marks : ''}" ${!hasFile ? 'disabled' : ''}>
+            <button class="btn-eval" onclick="evaluateAssignment(${index})" ${!hasFile ? 'disabled' : ''}>Evaluate</button>
+          </td>
+        `;
+        tableBody.appendChild(row);
+      });
+    }
+
+    function openPreview(index) {
+      const assignments = JSON.parse(localStorage.getItem("assignments") || "[]");
+      const fileData = assignments[index].file_data;
+      const fileName = assignments[index].file_name;
+
+      const iframe = document.getElementById("previewFrame");
+      const previewBox = document.getElementById("preview");
+
+      if (fileData.startsWith("data:application/pdf") || fileData.startsWith("data:image/")) {
+        iframe.src = fileData;
+      } else {
+        iframe.src = "";
+        iframe.srcdoc = `<h3 style='text-align:center;margin-top:20%;'>
+          Cannot preview this file type.<br><br>
+          <a href="${fileData}" download="${fileName}">Click here to download ${fileName}</a>
+        </h3>`;
+      }
+
+      previewBox.style.display = "block";
+    }
+
+    function closePreview() {
+      document.getElementById("preview").style.display = "none";
+    }
+
+    function evaluateAssignment(index) {
+      const assignments = JSON.parse(localStorage.getItem("assignments") || "[]");
+      const marks = document.getElementById(`marks-${index}`).value;
+
+      if (marks.trim() === "" || isNaN(marks)) {
+        alert("❌ Please enter valid marks.");
+        return;
+      }
+
+      assignments[index].marks = marks;
+      assignments[index].status = "Evaluated";
+      localStorage.setItem("assignments", JSON.stringify(assignments));
+      loadAssignments();
+      alert("✅ Marks updated successfully!");
+    }
+
+    loadAssignments();
+  </script>
+</body>
+</html>

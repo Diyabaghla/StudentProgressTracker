@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Upload Assignment | ProgressTrack</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    /* Page container */
+    .upload-section {
+      max-width: 700px;
+      margin: 60px auto;
+      background: #ffffff;
+      border-radius: 15px;
+      padding: 40px;
+      box-shadow: 0 4px 25px rgba(0, 0, 0, 0.05);
+      text-align: center;
+    }
+
+    .upload-section h2 {
+      color: #333;
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+    }
+
+    .upload-section p {
+      color: #555;
+      font-size: 15px;
+      margin-bottom: 30px;
+    }
+
+    /* Upload Form */
+    #uploadForm {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      align-items: center;
+    }
+
+    label {
+      font-weight: 600;
+      color: #333;
+      align-self: flex-start;
+      margin-left: 10%;
+    }
+
+    input[type="text"],
+    input[type="file"] {
+      width: 80%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    button {
+      background: #007bff;
+      color: #fff;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    /* Motivational Footer */
+    .motivation {
+      text-align: center;
+      background: #f3f8ff;
+      padding: 40px 20px;
+      margin-top: 50px;
+      border-top: 2px solid #e0e7ff;
+    }
+
+    .motivation blockquote {
+      font-size: 18px;
+      font-style: italic;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .motivation p {
+      color: #007bff;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">📚 ProgressTrack</div>
+     <nav>
+      <a href="index.html">Home</a>
+      <a href="add-students.html">Add Student</a> <!-- ✅ Added link -->
+      <a href="students.html">Students</a>
+       <a href="attendance.html">Attendance</a>
+      <a href="add-grades.html">Grades</a>
+     
+      <a href="analytics.html">Analytics</a>
+      
+      <a href="upload_assignment.html">Upload Assignment</a>
+      <a href="evaluate_assignments.html">Evaluate</a>
+
+    </nav>
+  </header>
+
+  <section class="upload-section">
+    <h2>📤 Upload Assignment</h2>
+    <p>Submit your assignments easily! Upload your work by entering your roll number and subject, then attach your file below.</p>
+
+    <form id="uploadForm">
+      <label for="roll">Roll No:</label>
+      <input type="text" id="roll" placeholder="Enter your roll number" required>
+
+      <label for="subject">Subject:</label>
+      <input type="text" id="subject" placeholder="Enter subject name" required>
+
+      <label for="file">Upload File:</label>
+      <input type="file" id="file" required>
+
+      <button type="submit">Upload</button>
+    </form>
+  </section>
+
+  <div class="motivation">
+    <blockquote>“Assignments are not just tasks — they’re steps toward progress and learning.”</blockquote>
+    <p>Empowering learners through simplicity — <strong>ProgressTrack 📚</strong></p>
+  </div>
+<!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-section">
+        <h3>📘 Student Progress Tracker</h3>
+        <p>Helping educators manage and monitor student progress efficiently with smart digital tools.</p>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">🏠 Home</a></li>
+          <li><a href="students.html">👥 Students</a></li>
+          <li><a href="add-grades.html">📊 Grades</a></li>
+          <li><a href="attendance.html">🗓 Attendance</a></li>
+          <li><a href="analytics.html">📈 Analytics</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Teacher Tools</h3>
+        <ul>
+          <li><a href="upload_assignment.html">📤 Upload Assignment</a></li>
+          <li><a href="evaluate_assignments.html">📝 Evaluate Assignments</a></li>
+          
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 ProgressTrack | Designed with ❤️ for Teachers</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("uploadForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const roll = document.getElementById("roll").value.trim();
+      const subject = document.getElementById("subject").value.trim();
+      const fileInput = document.getElementById("file");
+      const file = fileInput.files[0];
+
+      if (!roll || !subject || !file) {
+        alert("⚠️ Please fill in all fields and choose a file.");
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        let assignments = JSON.parse(localStorage.getItem("assignments") || "[]");
+        assignments.push({
+          id: Date.now(),
+          roll_no: roll,
+          subject: subject,
+          file_name: file.name,
+          file_data: e.target.result,
+          status: "Pending",
+          marks: "-"
+        });
+        localStorage.setItem("assignments", JSON.stringify(assignments));
+        alert("✅ Assignment uploaded successfully!");
+        document.getElementById("uploadForm").reset();
+      };
+      reader.readAsDataURL(file);
+    });
+  </script>
+</body>
+</html>

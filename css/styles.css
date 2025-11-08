@@ -1,0 +1,368 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Body */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f6f8fb;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* Header */
+header {
+  background-color: #2c3e50;
+  color: white;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 1.2rem;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+nav a:hover {
+  color: #1abc9c;
+}
+/* Intro Section */
+.intro-section {
+  text-align: center;
+  padding: 40px 20px;
+  background-color: #f9f9ff;
+}
+.intro-section h1 {
+  font-size: 28px;
+  color: #333;
+}
+.intro-section p {
+  color: #555;
+  max-width: 700px;
+  margin: 10px auto;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Form Section */
+.form-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+}
+.form-card {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  padding: 30px;
+  width: 400px;
+}
+.form-card h2 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 20px;
+}
+.form-card form {
+  display: flex;
+  flex-direction: column;
+}
+.form-card label {
+  margin-top: 10px;
+  color: #333;
+  font-weight: 500;
+}
+.form-card input {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  margin-top: 5px;
+}
+.form-card button {
+  margin-top: 20px;
+  padding: 10px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.form-card button:hover {
+  background-color: #0056b3;
+}
+
+/* Motivation Section */
+.motivation {
+  background: #f0f8ff;
+  text-align: center;
+  padding: 40px 20px;
+  font-style: italic;
+}
+.motivation blockquote {
+  font-size: 20px;
+  color: #333;
+}
+.motivation p {
+  margin-top: 10px;
+  color: #555;
+}
+/* ---------- Footer Styles ---------- */
+.footer {
+  background-color: #1e2a38;
+  color: #ddd;
+  padding: 50px 20px 20px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  text-align: left;
+  gap: 40px;
+}
+
+.footer-section {
+  flex: 1;
+  min-width: 250px;
+}
+
+.footer-section h3 {
+  color: #ffcc00;
+  margin-bottom: 15px;
+}
+
+.footer-section p {
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-section ul li {
+  margin-bottom: 10px;
+}
+
+.footer-section ul li a {
+  color: #ddd;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-section ul li a:hover {
+  color: #ffcc00;
+}
+
+.social-icons a {
+  color: #ddd;
+  margin-right: 12px;
+  font-size: 20px;
+  transition: color 0.3s;
+}
+
+.social-icons a:hover {
+  color: #ffcc00;
+}
+
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid #333;
+  padding-top: 15px;
+  margin-top: 30px;
+  font-size: 14px;
+  color: #aaa;
+}
+/* Table Section */
+.table-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+}
+.table-card {
+  background: #fff;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  width: 90%;
+  max-width: 900px;
+}
+.table-card h2 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 10px;
+}
+.table-card .description {
+  text-align: center;
+  color: #555;
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+#studentsTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+#studentsTable th, #studentsTable td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: center;
+}
+#studentsTable th {
+   background: linear-gradient(to right, #1abc9c, #3498db);
+  color: white;
+}
+#studentsTable tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+#studentsTable tr:hover {
+  background-color: #eef4ff;
+}
+
+/* Summary Section */
+.summary-section {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding: 30px;
+  flex-wrap: wrap;
+}
+.summary-card {
+  background: #fff;
+  border-radius: 15px;
+  padding: 20px 30px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  width: 250px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.summary-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+.summary-card i {
+  font-size: 30px;
+  color: #007bff;
+  margin-bottom: 10px;
+}
+.summary-card h3 {
+  font-size: 18px;
+  color: #333;
+}
+.summary-card p {
+  font-size: 20px;
+  font-weight: bold;
+  color: #007bff;
+  margin-top: 5px;
+}
+/* Analytics Table Section */
+.section {
+  max-width: 1100px;
+  margin: 40px auto;
+  background: #ffffff;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.05);
+}
+
+.section h2 {
+  text-align: center;
+  color: #222;
+  margin-bottom: 25px;
+  font-size: 1.6rem;
+}
+
+#analyticsTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 15px;
+}
+
+#analyticsTable th {
+  background-color: #007bff;
+  color: white;
+  padding: 12px;
+  border: none;
+}
+
+#analyticsTable td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+#analyticsTable tr:hover {
+  background-color: #f3f8ff;
+}
+
+/* Download Button */
+#downloadCSV {
+  display: block;
+  margin: 20px auto 0 auto;
+  padding: 10px 25px;
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+#downloadCSV:hover {
+  background-color: #0056b3;
+}
+
+/* Motivation Section */
+.motivation {
+  text-align: center;
+  background: #f3f8ff;
+  padding: 40px 20px;
+  margin-top: 40px;
+  border-top: 2px solid #e0e7ff;
+}
+
+.motivation blockquote {
+  font-size: 18px;
+  font-style: italic;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.motivation p {
+  color: #007bff;
+  font-weight: 500;
+}
+
+/* General Page Layout Fix */
+.intro-section {
+  max-width: 900px;
+  margin: 40px auto 10px auto;
+  text-align: center;
+  background: #f8faff;
+  border-radius: 15px;
+  padding: 30px 40px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+}
+
+.summary-section {
+  justify-content: center;
+  gap: 40px;
+  margin-bottom: 30px;
+}

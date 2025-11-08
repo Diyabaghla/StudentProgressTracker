@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Add Student | ProgressTrack</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="logo">📚 ProgressTrack</div>
+     <nav>
+      <a href="index.html">Home</a>
+      <a href="add-students.html">Add Student</a> <!-- ✅ Added link -->
+      <a href="students.html">Students</a>
+       <a href="attendance.html">Attendance</a>
+      <a href="add-grades.html">Grades</a>
+     
+      <a href="analytics.html">Analytics</a>
+      
+      <a href="upload_assignment.html">Upload Assignment</a>
+      <a href="evaluate_assignments.html">Evaluate</a>
+
+    </nav>
+  </header>
+
+  <!-- Intro Section -->
+  <section class="intro-section">
+    <h1>👩‍🏫 Add New Student</h1>
+    <p>Use this form to register new students in the system. Once added, you can manage their grades, attendance, and performance analytics easily from the dashboard.</p>
+  </section>
+
+  <!-- Add Student Form -->
+  <section class="form-section">
+    <div class="form-card">
+      <h2>Student Information</h2>
+      <form id="studentForm">
+        <label for="name">Student Name</label>
+        <input type="text" id="name" placeholder="Enter Student Name" required />
+
+        <label for="roll">Roll Number</label>
+        <input type="text" id="roll" placeholder="Enter Roll Number" required />
+
+        <label for="class">Class</label>
+        <input type="text" id="class" placeholder="e.g., 10th Grade" required />
+
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="Enter Student Email" required />
+
+        <button type="submit">Add Student</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Motivation Section -->
+  <section class="motivation">
+    <blockquote>
+      “A good education can change anyone, but a good teacher can change everything.”
+    </blockquote>
+    <p>Keep inspiring your students and tracking their progress with <strong>ProgressTrack</strong> 💫</p>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-section">
+        <h3>📘 Student Progress Tracker</h3>
+        <p>Helping educators manage and monitor student progress efficiently with smart digital tools.</p>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">🏠 Home</a></li>
+          <li><a href="students.html">👥 Students</a></li>
+          <li><a href="add-grades.html">📊 Grades</a></li>
+          <li><a href="attendance.html">🗓 Attendance</a></li>
+          <li><a href="analytics.html">📈 Analytics</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Teacher Tools</h3>
+        <ul>
+          <li><a href="upload_assignment.html">📤 Upload Assignment</a></li>
+          <li><a href="evaluate_assignments.html">📝 Evaluate Assignments</a></li>
+          
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 ProgressTrack | Designed with ❤️ for Teachers</p>
+    </div>
+  </footer>
+
+  <!-- ✅ Script -->
+  <script>
+    document.getElementById("studentForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const roll = document.getElementById("roll").value.trim();
+      const studentClass = document.getElementById("class").value.trim();
+      const email = document.getElementById("email").value.trim();
+
+      // Create new student object
+      const newStudent = {
+        id: Date.now(),
+        name: name,
+        roll: roll,
+        class: studentClass,
+        email: email,
+        grades: [],
+        attendance: [],
+      };
+
+      // Fetch existing students from localStorage
+      let students = JSON.parse(localStorage.getItem("students") || "[]");
+
+      // Prevent duplicate roll numbers
+      const exists = students.some(s => s.roll === roll);
+      if (exists) {
+        alert("⚠️ A student with this Roll Number already exists!");
+        return;
+      }
+
+      // Add new student to array
+      students.push(newStudent);
+
+      // Save back to localStorage
+      localStorage.setItem("students", JSON.stringify(students));
+
+      alert("✅ Student added successfully!");
+
+      // Reset form
+      document.getElementById("studentForm").reset();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>View Students | ProgressTrack</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="logo">📚 ProgressTrack</div>
+     <nav>
+      <a href="index.html">Home</a>
+      <a href="add-students.html">Add Student</a> <!-- ✅ Added link -->
+      <a href="students.html">Students</a>
+       <a href="attendance.html">Attendance</a>
+      <a href="add-grades.html">Grades</a>
+     
+      <a href="analytics.html">Analytics</a>
+      
+      <a href="upload_assignment.html">Upload Assignment</a>
+      <a href="evaluate_assignments.html">Evaluate</a>
+
+    </nav>
+  </header>
+
+  <!-- Intro Section -->
+  <section class="intro-section">
+    <h1>👥 View All Students</h1>
+    <p>Here you can view all the registered students in the system. Each student’s record can be managed for grades, attendance, and performance tracking.</p>
+  </section>
+
+  <!-- Students Table Section -->
+  <section class="table-section">
+    <div class="table-card">
+      <h2>Student Directory</h2>
+      <p class="description">Below is the list of all students currently enrolled in your class. Use this dashboard to keep track of their progress.</p>
+
+      
+      <table id="studentsTable">
+        <thead>
+          <tr>
+            <th>Roll No</th>
+            <th>Name</th>
+            <th>Class</th>
+            <th>Email</th>
+          </tr>
+        </thead>
+        <tbody id="studentsBody">
+          <!-- Dynamic content will appear here -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Motivation Section -->
+  <section class="motivation">
+    <blockquote>
+      “Every student can learn, just not on the same day or in the same way.”
+    </blockquote>
+    <p>Track. Guide. Inspire. Repeat — with <strong>ProgressTrack</strong> 🌟</p>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-section">
+        <h3>📘 Student Progress Tracker</h3>
+        <p>Helping educators manage and monitor student progress efficiently with smart digital tools.</p>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">🏠 Home</a></li>
+          <li><a href="students.html">👥 Students</a></li>
+          <li><a href="add-grades.html">📊 Grades</a></li>
+          <li><a href="attendance.html">🗓 Attendance</a></li>
+          <li><a href="analytics.html">📈 Analytics</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Teacher Tools</h3>
+        <ul>
+          <li><a href="upload_assignment.html">📤 Upload Assignment</a></li>
+          <li><a href="evaluate_assignments.html">📝 Evaluate Assignments</a></li>
+          
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 ProgressTrack | Designed with ❤️ for Teachers</p>
+    </div>
+  </footer>
+
+  <!-- ✅ Script -->
+  <script>
+    const tableBody = document.getElementById("studentsBody");
+    const clearBtn = document.getElementById("clearDataBtn");
+
+    function loadStudents() {
+      const students = JSON.parse(localStorage.getItem("students") || "[]");
+      tableBody.innerHTML = "";
+
+      if (students.length === 0) {
+        tableBody.innerHTML = `<tr><td colspan="4" style="text-align:center;">No students found. Add new students from the "Add Student" page.</td></tr>`;
+        return;
+      }
+
+      students.forEach(student => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${student.roll}</td>
+          <td>${student.name}</td>
+          <td>${student.class}</td>
+          <td>${student.email}</td>
+        `;
+        tableBody.appendChild(row);
+      });
+    }
+
+    
+
+    // Load data when page opens
+    loadStudents();
+  </script>
+</body>
+</html>

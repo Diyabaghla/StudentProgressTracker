@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Add Grades</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* Styling the generated DMC text */
+    pre {
+      font-family: monospace;
+      background: #f9f9f9;
+      padding: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      width: 350px;
+      margin-top: 20px;
+    }
+    .highlight {
+      color: #2c3e50;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">📚 ProgressTrack</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="add-students.html">Add Student</a> <!-- ✅ Added link -->
+      <a href="students.html">Students</a>
+       <a href="attendance.html">Attendance</a>
+      <a href="add-grades.html">Grades</a>
+     
+      <a href="analytics.html">Analytics</a>
+      
+      <a href="upload_assignment.html">Upload Assignment</a>
+      <a href="evaluate_assignments.html">Evaluate</a>
+
+    </nav>
+  </header>
+
+  <section class="form-container">
+    <h2>📊 Add Grades</h2>
+    <form id="gradeForm">
+      <label>Roll No:</label><br />
+      <input type="text" id="roll" required /><br /><br />
+
+      <label>Math:</label><br />
+      <input type="number" id="math" required /><br /><br />
+
+      <label>Science:</label><br />
+      <input type="number" id="science" required /><br /><br />
+
+      <label>English:</label><br />
+      <input type="number" id="english" required /><br /><br />
+
+      <label>History:</label><br />
+      <input type="number" id="history" required /><br /><br />
+
+      <label>Computer:</label><br />
+      <input type="number" id="computer" required /><br /><br />
+
+      <button type="submit">Submit</button>
+      <button type="button" id="generateBtn">Generate DMC</button>
+    </form>
+
+    <!-- To display a preview before download -->
+    <pre id="dmcPreview" style="display:none;"></pre>
+  </section>
+<!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-section">
+        <h3>📘 Student Progress Tracker</h3>
+        <p>Helping educators manage and monitor student progress efficiently with smart digital tools.</p>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">🏠 Home</a></li>
+          <li><a href="students.html">👥 Students</a></li>
+          <li><a href="add-grades.html">📊 Grades</a></li>
+          <li><a href="attendance.html">🗓 Attendance</a></li>
+          <li><a href="analytics.html">📈 Analytics</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Teacher Tools</h3>
+        <ul>
+          <li><a href="upload_assignment.html">📤 Upload Assignment</a></li>
+          <li><a href="evaluate_assignments.html">📝 Evaluate Assignments</a></li>
+          
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 ProgressTrack | Designed with ❤️ for Teachers</p>
+    </div>
+  </footer>
+  <script>
+  document.getElementById("gradeForm").addEventListener("submit", function(event) {
+    event.preventDefault(); // stop page refresh
+
+    const roll = document.getElementById("roll").value;
+    const math = parseInt(document.getElementById("math").value);
+    const science = parseInt(document.getElementById("science").value);
+    const english = parseInt(document.getElementById("english").value);
+    const history = parseInt(document.getElementById("history").value);
+    const computer = parseInt(document.getElementById("computer").value);
+
+    // Load existing grades
+    let grades = JSON.parse(localStorage.getItem("grades") || "[]");
+
+    // Save or update grades for this roll
+    const studentData = { roll, math, science, english, history, computer };
+    const index = grades.findIndex(s => s.roll === roll);
+
+    if (index !== -1) {
+      grades[index] = studentData; // update existing
+    } else {
+      grades.push(studentData); // add new
+    }
+
+    localStorage.setItem("grades", JSON.stringify(grades));
+    alert("✅ Grades saved successfully!");
+    document.getElementById("gradeForm").reset();
+  });
+
+  function generateDMC() {
+    const roll = document.getElementById("roll").value;
+    const math = document.getElementById("math").value;
+    const science = document.getElementById("science").value;
+    const english = document.getElementById("english").value;
+    const history = document.getElementById("history").value;
+    const computer = document.getElementById("computer").value;
+
+    if (!roll || !math || !science || !english || !history || !computer) {
+      alert("⚠️ Please fill all fields before generating DMC.");
+      return;
+    }
+
+    const total = parseInt(math) + parseInt(science) + parseInt(english) + parseInt(history) + parseInt(computer);
+    const percentage = (total / 500 * 100).toFixed(2);
+
+    const content = `
+    ===============================
+          DETAILED MARKS CERTIFICATE
+    ===============================
+    Roll No: ${roll}
+
+    Math: ${math}
+    Science: ${science}
+    English: ${english}
+    History: ${history}
+    Computer: ${computer}
+
+    -------------------------------
+    Total: ${total} / 500
+    Percentage: ${percentage}%
+    Result: ${percentage >= 40 ? "PASS ✅" : "FAIL ❌"}
+    -------------------------------
+    `;
+
+    const blob = new Blob([content], { type: "text/plain" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = `DMC_${roll}.txt`;
+    link.click();
+  }
+</script>
+
+</body>
+</html>
